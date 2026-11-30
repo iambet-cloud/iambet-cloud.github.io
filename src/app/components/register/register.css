@@ -1,0 +1,112 @@
+/* CONTENEDOR PRINCIPAL */
+.auth-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+
+  background-image: url('../../../assets/img/fondo.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* TARJETA DEL FORMULARIO */
+.form-panel {
+  position: absolute;
+  /* POSICIÓN DEL FORMULARIO */
+  top: 50%;
+  left: 10%;
+  transform: translateY(-50%);
+  width: 420px;
+  padding: 35px;
+  background: var(--color-primary);
+  backdrop-filter: blur(8px);
+  border-radius: 50px 50px 250px 250px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.20);
+}
+
+/* CONTENIDO */
+.form-content {
+  width: 100%;
+}
+
+.form-content h2 {
+  font-size: 30px;
+  font-weight: 700;
+  color: #202b3c;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+/* CAMPOS */
+.form-label {
+  font-weight: 600;
+  color: #374151;
+}
+
+.form-control {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #d9dee7;
+  box-shadow: none;
+}
+
+.form-control:focus {
+  border-color: #356ae6;
+  box-shadow: 0 0 0 3px rgba(53, 106, 230, 0.12);
+}
+
+/* BOTÓN */
+.btn-register {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #356ae6;
+  color: white;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-register:hover {
+  background: #2452bd;
+}
+
+/* ENLACE */
+.login-link {
+  text-align: center;
+  margin-top: 22px;
+  margin-bottom: 0;
+  color: #777;
+}
+
+.login-link a {
+  color: #356ae6;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* CELULARES */
+@media (max-width: 768px) {
+  .auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .form-panel {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+
+    width: 100%;
+    max-width: 420px;
+    padding: 28px 22px;
+  }
+}

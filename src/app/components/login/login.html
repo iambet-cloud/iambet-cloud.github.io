@@ -1,1 +1,63 @@
-<p>login works!</p>
+    <div class="auth-container">
+      <div class="form-panel">
+        <div class="form-content">
+          <h2>¡Bienvenido!</h2>
+          <p class="subtitle">
+            Inicia sesión para continuar
+          </p>
+          <form [formGroup]="loginForm" (ngSubmit)="iniciarSesion()">
+            <!-- Correo -->
+            <div class="mb-3">
+              <label class="form-label">Correo electrónico</label>
+              <input type="email" class="form-control" formControlName="correo"
+                [class.is-invalid]="f['correo'].invalid && f['correo'].touched"
+                placeholder="ejemplo@correo.com"
+              />
+              @if (f['correo'].hasError('required') && f['correo'].touched) {
+                <div class="invalid-feedback">
+                  El correo es obligatorio.
+                </div>
+              }
+              @if (f['correo'].hasError('email') && f['correo'].touched) {
+                <div class="invalid-feedback">
+                  Ingrese un correo válido.
+                </div>
+              }
+            </div>
+            <!-- Contraseña -->
+            <div class="mb-3">
+              <label class="form-label">Contraseña</label>
+              <input type="password" class="form-control" formControlName="password"
+                [class.is-invalid]="f['password'].invalid && f['password'].touched"
+                placeholder="Ingrese su contraseña"
+              />
+              @if (f['password'].hasError('required') && f['password'].touched) {
+                <div class="invalid-feedback">
+                  La contraseña es obligatoria.
+                </div>
+              }
+              @if (f['password'].hasError('minlength') && f['password'].touched) {
+                <div class="invalid-feedback">
+                  La contraseña debe tener al menos 5 caracteres.
+                </div>
+              }
+            </div>
+            <!-- Mensaje de autenticación -->
+            @if (mensaje) {
+              <div class="alert alert-danger">
+                {{ mensaje }}
+              </div>
+            }
+            <button type="submit" class="btn-register">
+              Iniciar sesión
+            </button>
+          </form>
+          <p class="login-link">
+            ¿No tienes cuenta?
+            <a routerLink="/register">
+                Regístrate
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>

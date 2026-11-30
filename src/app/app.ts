@@ -1,22 +1,22 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 import { Navbar } from './components/navbar/navbar';
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, Navbar],
+  imports: [CommonModule, RouterOutlet, Navbar],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 
 export class App {
-  mostrarNav = true;
+  MostrarNav = true;
   constructor(public router: Router) {
     this.router.events.subscribe(() => {
-      this.mostrarNav =
+      this.MostrarNav =
         this.router.url !== '/login' &&
-        this.router.url !== '/registro';
+        this.router.url !== '/register';
     });
   }
 }

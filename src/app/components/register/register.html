@@ -1,0 +1,95 @@
+    <div class="auth-container">
+      <div class="form-panel">
+        <div class="form-content">
+          <h2>Crear cuenta</h2>
+          <p class="subtitle">Registrate para comenzar</p>
+          <form [formGroup]="registroForm" (ngSubmit)="registrar()">
+            <!-- Nombre -->
+            <div class="mb-3">
+              <label class="form-label">Nombre completo</label>
+              <input type="text" class="form-control" formControlName="nombre"
+                [class.is-invalid]="f['nombre'].invalid && f['nombre'].touched"
+                placeholder="Ingrese su nombre"
+              />
+              @if (f['nombre'].hasError('required') && f['nombre'].touched) {
+                <div class="invalid-feedback">
+                    El nombre es obligatorio.
+                </div>
+              }
+              @if (f['nombre'].hasError('minlength') && f['nombre'].touched) {
+                <div class="invalid-feedback">
+                  El nombre debe tener al menos 3 caracteres.
+                </div>
+              }
+            </div>
+            <!-- Correo -->
+            <div class="mb-3">
+              <label class="form-label">Correo electrónico</label>
+              <input type="email" class="form-control" formControlName="correo"
+                [class.is-invalid]="f['correo'].invalid && f['correo'].touched"
+                placeholder="ejemplo@correo.com"
+              />
+              @if (f['correo'].hasError('required') && f['correo'].touched) {
+                <div class="invalid-feedback">
+                  El correo es obligatorio.
+                </div>
+              }
+              @if (f['correo'].hasError('email') && f['correo'].touched) {
+                <div class="invalid-feedback">
+                  Ingrese un correo electrónico válido.
+                </div>
+              }
+            </div>
+            <!-- Contraseña -->
+            <div class="mb-3">
+              <label class="form-label">Contraseña</label>
+              <input type="password" class="form-control" formControlName="password"
+                [class.is-invalid]="f['password'].invalid && f['password'].touched"
+                placeholder="Mínimo 5 caracteres"
+              />
+              @if (f['password'].hasError('required') && f['password'].touched) {
+                <div class="invalid-feedback">
+                  La contraseña es obligatoria.
+                </div>
+              }
+              @if (f['password'].hasError('minlength') && f['password'].touched) {
+                <div class="invalid-feedback">
+                  La contraseña debe tener al menos 5 caracteres.
+                </div>
+              }
+            </div>
+            <!-- Confirmar contraseña -->
+            <div class="mb-3">
+              <label class="form-label">Confirmar contraseña</label>
+              <input type="password" class="form-control" formControlName="confirmarPassword"
+                [class.is-invalid]="f['confirmarPassword'].invalid && f['confirmarPassword'].touched"
+                placeholder="Repita su contraseña"
+              />
+              @if (f['confirmarPassword'].hasError('required') && f['confirmarPassword'].touched) {
+                <div class="invalid-feedback">
+                  Debe confirmar su contraseña.
+                </div>
+              }
+              @if (registroForm.hasError('passwordMismatch') && f['confirmarPassword'].touched) {
+                <div class="text-danger small">
+                    Las contraseñas no coinciden.
+                </div>
+               }
+            </div>
+            <!-- Mensaje general -->
+            @if (mensaje) {
+              <div class="alert alert-danger">
+                {{ mensaje }}
+              </div>
+            }
+            <button type="submit" class="btn-register">
+              Registrarse
+            </button>
+          </form>
+          <p class="login-link">
+            ¿Ya tienes cuenta?
+            <a routerLink="/login">Inicia sesión</a>
+          </p>
+        </div>
+      </div>
+    </div>
