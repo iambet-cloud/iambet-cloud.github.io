@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "deploy": "ng build --configuration production && angular-cli-ghpages --dir=dist/web-loncheras/browser"
   },
   "private": true,
   "packageManager": "npm@12.2.2",
@@ -17,6 +18,9 @@
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

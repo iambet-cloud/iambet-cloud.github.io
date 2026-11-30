@@ -1,3 +1,49 @@
 /* You can add global styles to this file, and also import other style files */
-
+@import '@fortawesome/fontawesome-free/css/all.min.css';
 @import 'tailwindcss';
+
+:root {
+  --color-primary: #F5C5D7;
+  --color-secondary: #C7E9D5;
+  --color-tertiary: #D8C5F0;
+  --color-complement: #F9E29A;
+  --color-background-girl: #FFF9F0;
+  --color-background-boy: #B9DDF5;
+  --color-text-1: #754632;
+  --color-text-2: #E76B85;
+  --color-text-3: #B168A1;
+  --color-white: #FFFFFF;
+
+  --fedoka: 'Fredoka', sans-serif;
+  --weight-fedoka: 700;
+  --nunito: 'Nunito', sans-serif;
+  --weight-nunito: 800;
+  --baloo: 'Baloo 2', cursive;
+  --weight-baloo: 800;
+}
+
+body {
+  font-family: var(--fedoka);
+  background-color: var(--color-background-girl);
+  color: var(--color-text-1);
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+    color: var(--color-primary);
+    font-family: var(--fedoka);
+    font-weight: var(--weight-fedoka);
+}
+
+h2 {
+    color: var(--color-text-1);
+    font-family: var(--nunito);
+    font-weight: var(--weight-nunito);
+}
+
+p {
+    color: var(--color-tertiary);
+    font-family: var(--baloo);
+    font-weight: var(--weight-baloo);
+}

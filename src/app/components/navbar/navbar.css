@@ -1,0 +1,60 @@
+a {
+    color: var(--color-text-1);
+    margin-top: -25px;
+    font-family: var(--baloo);
+    font-weight: var(--weight-baloo);
+    font-size: 20px;
+}
+p {
+    padding-right: 10px;
+    text-align: center;
+    color: var(--color-text-3);
+}
+h1{
+    color: var(--color-text-2);
+    font-size: 35px;
+}
+.header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 3rem;
+    margin-bottom: -50px;
+}
+
+.acciones{
+    display: flex;
+    gap: 1rem;
+    margin-top: -30px;
+}
+
+#cart-btn{
+    margin-top: 0px;
+    color: var(--color-text-1);
+}
+
+.acciones i {
+    font-size: 1.5rem;
+    color: var(--color-text-1);
+}
+.acciones i:hover {
+    color: var(--color-text-2);
+}
+
+.acciones .btn {
+    border: none;   
+}
+
+.acciones .btn.active i, .acciones .btn.active {
+    background-color: var(--color-text-2);
+    color: var(--color-white);
+}
+
+.nav-pills .nav-link.active{
+    background-color: var(--color-text-2);
+    color: var(--color-white);
+    border: none;
+}
+.nav-link:hover {
+    color: var(--color-text-2);
+}

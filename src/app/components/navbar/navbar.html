@@ -1,0 +1,31 @@
+<div class="header">
+    <h1>Yummy <p>Héroes</p></h1>
+    <nav class="nav nav-pills">
+      <li class="nav-item">
+          <a class="nav-link active" aria-current="page" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">
+            <i class="fa-solid fa-house"></i>
+            Inicio
+          </a>
+      </li>
+      <li class="nav-item">
+          <a class="nav-link" routerLink="/lunch-boxes" routerLinkActive="active">Nuestras Loncheras</a>
+      </li>
+      <li class="nav-item">
+          <a class="nav-link" routerLink="/customize" routerLinkActive="active">Personaliza tu lonchera</a>
+      </li>
+      <li class="nav-item">
+          <a class="nav-link" routerLink="/contact" routerLinkActive="active">Contacto</a>
+      </li>
+    </nav>
+    <div class="acciones">
+      <button class="btn">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+      <button class="btn">
+        <i class="fa-solid fa-user"></i>
+      </button>
+      <a class="btn" id="cart-btn" routerLink="/cart" routerLinkActive="active">
+        <i class="fa-solid fa-cart-shopping"></i>
+      </a>  
+    </div>
+</div>

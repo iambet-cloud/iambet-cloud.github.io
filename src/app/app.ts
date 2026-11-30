@@ -1,12 +1,22 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { Navbar } from './components/navbar/navbar';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, Navbar],
   templateUrl: './app.html',
+  styleUrl: './app.css',
 })
+
 export class App {
-  protected readonly title = signal('web-loncheras');
+  mostrarNav = true;
+  constructor(public router: Router) {
+    this.router.events.subscribe(() => {
+      this.mostrarNav =
+        this.router.url !== '/login' &&
+        this.router.url !== '/registro';
+    });
+  }
 }
