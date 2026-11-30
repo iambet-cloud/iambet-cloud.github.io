@@ -58,3 +58,8 @@ h1{
 .nav-link:hover {
     color: var(--color-text-2);
 }
+
+hr {
+    background-color: var(--color-text-1);
+    height: 5px;
+}
