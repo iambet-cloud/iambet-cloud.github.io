@@ -4,7 +4,7 @@
   width: 100%;
   min-height: 100vh;
 
-  background-image: url('../../../assets/img/fondo.jpeg');
+  background-image: url('../../../assets/img/fondo-login.jpeg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -19,7 +19,7 @@
   transform: translateY(-50%);
   width: 420px;
   padding: 35px;
-  background: var(--color-primary);
+  background: var(--color-complement);
   backdrop-filter: blur(8px);
   border-radius: 50px 50px 250px 250px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.20);
@@ -31,63 +31,68 @@
 }
 
 .form-content h2 {
-  font-size: 30px;
-  font-weight: 700;
-  color: #202b3c;
+  font-size: 50px;
+  font-family: var(--fedoka);
+  font-weight: var(--weight-fedoka);
+  text-align: center;
+  color: var(--color-black);
   margin-bottom: 8px;
-}
-
-.subtitle {
-  color: #777;
-  margin-bottom: 25px;
 }
 
 /* CAMPOS */
 .form-label {
   font-weight: 600;
-  color: #374151;
+  color: var(--color-text-1);
 }
 
 .form-control {
   padding: 12px 14px;
   border-radius: 8px;
-  border: 1px solid #d9dee7;
+  border: 2px solid var(--color-border-complement);
+  background-color: var(--color-background-complement);
   box-shadow: none;
 }
 
 .form-control:focus {
-  border-color: #356ae6;
-  box-shadow: 0 0 0 3px rgba(53, 106, 230, 0.12);
+  border-color: var(--color-border-complement);
+  box-shadow: 0 0 0 3px var(--color-hover-complement);
 }
 
 /* BOTÓN */
 .btn-register {
-  width: 100%;
+  margin-left: 35px;
+  width: 80%;
+  margin-bottom: -15px;
   padding: 13px;
-  border: none;
+  border: 2px solid var(--color-border-complement);
   border-radius: 8px;
-  background: #356ae6;
-  color: white;
+  background: var(--color-button-complement);
+  color: var(--color-black);
   font-weight: 600;
   transition: 0.3s;
 }
 
 .btn-register:hover {
-  background: #2452bd;
+  background: var(--color-hover-complement);
 }
 
 /* ENLACE */
 .login-link {
   text-align: center;
   margin-top: 22px;
-  margin-bottom: 0;
-  color: #777;
+  margin-bottom: 10px;
+  color: var(--color-black);
 }
 
 .login-link a {
-  color: #356ae6;
-  font-weight: 600;
+  color: var(--color-text-1);
+  font-family: var(--baloo);
+  font-weight: var(--weight-baloo);
   text-decoration: none;
+}
+
+.login-link a:hover {
+  color: #FF7E00;
 }
 
 /* CELULARES */

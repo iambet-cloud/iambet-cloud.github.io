@@ -1,5 +1,10 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { Usuario } from '../models/usuario';
+
+export interface UsuarioSesion {
+  nombre: string;
+  correo: string;
+}
 
 @Injectable({
     providedIn: 'root'
@@ -8,6 +13,7 @@ export class AuthService {
     private usuariosKey = 'usuarios';
     private sesionKey = 'usuarioActivo';
 
+    sesion = signal<UsuarioSesion | null>(this.obtenerSesionLocal());
     registrar(usuario: Usuario): boolean {
         const usuarios = this.obtenerUsuarios();
         const existe = usuarios.some( u => u.correo === usuario.correo);
@@ -26,10 +32,12 @@ export class AuthService {
         if(!usuario){
             return false;
         }
-        localStorage.setItem(this.sesionKey, JSON.stringify({
-            nombre: usuario.nombre, 
+         const sesion: UsuarioSesion = {
+            nombre: usuario.nombre,
             correo: usuario.correo
-        }))
+        };
+        localStorage.setItem(this.sesionKey, JSON.stringify(sesion));
+        this.sesion.set(sesion);
         return true;
     }
 
@@ -37,11 +45,24 @@ export class AuthService {
         return JSON.parse(localStorage.getItem(this.usuariosKey) || '[]');
     }
 
+    private obtenerSesionLocal(): UsuarioSesion | null {
+        try {
+            return JSON.parse(localStorage.getItem(this.sesionKey) || 'null');
+        } catch {
+            return null;
+        }
+    }
+
     obtenerSesion() {
         return JSON.parse(localStorage.getItem(this.sesionKey) || 'null');
     }
 
+    estaAutenticado(): boolean {
+        return this.sesion() != null;
+    }
+
     cerrarSesion() {
         localStorage.removeItem(this.sesionKey);
+        this.sesion.set(null);
     }
 }

@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../services/auth-service';
 
 @Component({
@@ -13,6 +13,7 @@ export class Login {
   private fb = inject(FormBuilder);
   private authService = inject(AuthService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
   mensaje= '';
   loginForm: FormGroup = this.fb.group({
     correo: ['', [
@@ -31,10 +32,11 @@ export class Login {
     }
     const { correo, password } = this.loginForm.value;
     const resultado = this.authService.login(correo,password);
-    if (resultado){
-      this.router.navigate(['/']);
+    if (resultado) {
+      const returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/lunch-boxes';
+      this.router.navigateByUrl(returnUrl);
     } else {
-      this.mensaje = "Correo o contraseña incorrectos"
+      this.mensaje = 'Correo o contraseña incorrectos';
     }
   }
   get f() {

@@ -7,7 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "deploy": "ng build --configuration production && angular-cli-ghpages --dir=dist/web-loncheras/browser"
+    "deploy": "ng build &&  npx angular-cli-ghpages --dir=dist/web-loncheras/browser"
   },
   "private": true,
   "packageManager": "npm@12.2.2",

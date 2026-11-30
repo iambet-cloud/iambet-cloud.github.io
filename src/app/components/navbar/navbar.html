@@ -10,9 +10,11 @@
       <li class="nav-item">
           <a class="nav-link" routerLink="/lunch-boxes" routerLinkActive="active">Nuestras Loncheras</a>
       </li>
+      @if (authService.sesion(); as usuario) {
       <li class="nav-item">
           <a class="nav-link" routerLink="/customize" routerLinkActive="active">Personaliza tu lonchera</a>
       </li>
+    }
       <li class="nav-item">
           <a class="nav-link" routerLink="/contact" routerLinkActive="active">Contacto</a>
       </li>
@@ -21,9 +23,27 @@
       <button class="btn">
         <i class="fa-solid fa-magnifying-glass"></i>
       </button>
-      <button class="btn">
-        <i class="fa-solid fa-user"></i>
-      </button>
+      <div class="user-menu">
+        <button class="btn" (click)="toggleTarjeta()">
+          <i class="fa-solid fa-user"></i>
+        </button>
+        @if (mostrarTarjeta) {
+          <div class="user-card">
+            <h5>Mi perfil</h5>
+          <p>Bienvenido a tu cuenta.</p>
+          <hr>
+          @if (authService.sesion(); as usuario) {
+            <button class="dropdown-item" (click)="cerrarSesion()">
+              Cerrar sesion
+            </button>
+          } @else {
+            <button class="dropdown-item" (click)="login()">
+              Iniciar Sesion
+            </button>
+          }
+          </div>
+        }
+      </div>
       <a class="btn" id="cart-btn" routerLink="/cart" routerLinkActive="active">
         <i class="fa-solid fa-cart-shopping"></i>
       </a>  

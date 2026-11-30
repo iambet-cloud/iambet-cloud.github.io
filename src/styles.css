@@ -6,13 +6,18 @@
   --color-primary: #F5C5D7;
   --color-secondary: #C7E9D5;
   --color-tertiary: #D8C5F0;
-  --color-complement: #F9E29A;
+  --color-complement: #FFE270;
+  --color-background-complement: #FBFFCF;
+  --color-border-complement: #FFAD4A;
+  --color-button-complement: #FFCD38;
+  --color-hover-complement: #FFA612;
   --color-background-girl: #FFF9F0;
   --color-background-boy: #B9DDF5;
   --color-text-1: #754632;
   --color-text-2: #E76B85;
   --color-text-3: #B168A1;
   --color-white: #FFFFFF;
+  --color-black: #000000;
 
   --fedoka: 'Fredoka', sans-serif;
   --weight-fedoka: 700;

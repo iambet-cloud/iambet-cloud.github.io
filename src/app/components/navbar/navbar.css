@@ -63,3 +63,64 @@ hr {
     background-color: var(--color-text-1);
     height: 5px;
 }
+
+.user-card {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 250px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+  z-index: 1050;
+}
+
+.user-card h5 {
+  font-weight: 700;
+  color: #202b3c;
+}
+
+.user-card p {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.user-card .dropdown-item {
+  padding: 8px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #333;
+  display: block;
+}
+
+.user-card .dropdown-item:hover {
+  background: #f1f4f9;
+}
+.header {
+    position: relative;
+    z-index: 1000;
+}
+
+/* Contenedor exclusivo del botón de usuario */
+.user-menu {
+    position: relative;
+}
+
+/* Tarjeta flotante */
+.user-card {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+
+    width: 250px;
+    padding: 20px;
+
+    background: white;
+    border-radius: 12px;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+
+    z-index: 2000;
+}
