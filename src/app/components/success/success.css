@@ -1,0 +1,134 @@
+.paso-confirmacion {
+  min-height: 85vh;
+  margin-top: -16px;
+  transition: background-color 0.3s ease;
+}
+
+.fondo-final {
+  background-color: var(--color-background-girl);
+  background-image: url('../../../assets/img/fondo/fondo-end.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.icono-felicitacion {
+  font-size: 4rem;
+  color: var(--color-text-2);
+  margin-bottom: 0.5rem;
+}
+
+.titulo-paso {
+  font-size: 2.4rem;
+  color: var(--color-text-1);
+}
+
+.subtitulo-paso {
+  font-size: 1.05rem;
+  color: var(--color-text-1);
+}
+
+.seccion-titulo {
+  font-size: 1.3rem;
+  color: var(--color-text-1);
+}
+
+.resumen-card {
+  background-color: var(--color-white);
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.resumen-icono {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: var(--color-complement);
+  flex: 0 0 auto;
+}
+
+.resumen-icono img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.resumen-nombre {
+  font-family: var(--nunito);
+  font-weight: var(--weight-nunito);
+  color: var(--color-text-1);
+  font-size: 1.2rem;
+}
+
+.resumen-detalle {
+  font-family: var(--baloo);
+  color: var(--color-text-1);
+  font-size: 0.95rem;
+}
+
+.resumen-label {
+  font-family: var(--nunito);
+  font-weight: var(--weight-nunito);
+  color: var(--color-text-1);
+}
+
+.resumen-contador {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7rem;
+  height: 1.7rem;
+  padding: 0 0.4rem;
+  margin-left: 0.4rem;
+  border-radius: 50px;
+  background-color: var(--color-complement);
+  color: var(--color-text-1);
+  font-size: 0.95rem;
+}
+
+.item-resumen + .item-resumen {
+  border-top: 1px dashed rgba(117, 70, 50, 0.25);
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+.pedido-numero {
+  font-family: var(--nunito);
+  font-weight: var(--weight-nunito);
+  color: var(--color-text-2);
+  font-size: 1.25rem;
+}
+
+.detalles li {
+  font-family: var(--baloo);
+  color: var(--color-text-1);
+}
+
+.detalle-mini {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+.btn-continuar {
+  background-color: var(--color-text-2);
+  color: var(--color-white);
+  border-radius: 50px;
+  padding: 0.7rem 1.8rem;
+  font-family: var(--nunito);
+  font-weight: var(--weight-nunito);
+}
+
+@media (max-width: 576px) {
+  .titulo-paso {
+    font-size: 1.8rem;
+  }
+
+  .icono-felicitacion {
+    font-size: 3rem;
+  }
+}

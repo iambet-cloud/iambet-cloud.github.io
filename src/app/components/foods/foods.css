@@ -1,0 +1,180 @@
+.selector-alimentos {
+  min-height: 85vh;
+  margin-top: -16px;
+  transition: background-color 0.3s ease;
+}
+
+.fondo-nino {
+  background-color: var(--color-background-boy);
+  background-image: url('../../../assets/img/fondo/fondo-boy.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.fondo-nina {
+  background-color: var(--color-background-girl);
+  background-image: url('../../../assets/img/fondo/fondo-girl.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.titulo-paso {
+  font-size: 2.6rem;
+  color: var(--color-text-1);
+}
+
+.subtitulo-paso {
+  font-size: 1.1rem;
+  color: var(--color-text-1);
+}
+
+.badge-contador {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  border-radius: 50px;
+  background-color: var(--color-complement);
+  color: var(--color-text-1);
+  font-family: var(--nunito);
+  font-weight: var(--weight-nunito);
+}
+
+.lonchera-card {
+  background-color: var(--color-white);
+  border-radius: 18px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.lonchera-imagen {
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: var(--color-complement);
+}
+
+.lonchera-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lonchera-nombre {
+  font-family: var(--nunito);
+  font-weight: var(--weight-nunito);
+  color: var(--color-text-1);
+  font-size: 1.8rem;
+}
+
+.lonchera-detalle {
+  display: inline-block;
+  font-family: var(--baloo);
+  color: var(--color-text-1);
+  font-size: 1.2rem;
+  background-color: var(--color-complement);
+  border: 2px solid var(--color-text-2);
+  border-radius: 50px;
+  padding: 0.2rem 0.9rem;
+}
+
+.foods-panel {
+  display: flex;
+  align-items: center;
+}
+
+.foods-panel > .row {
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .foods-panel {
+    border-left: 3px dashed rgba(117, 70, 50, 0.25);
+    padding-left: 1.5rem;
+  }
+}
+
+.opcion-card {
+  position: relative;
+  background-color: var(--color-white);
+  border: 3px solid transparent;
+  border-radius: 18px;
+  padding: 1rem;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.opcion-card:hover:not(:disabled) {
+  transform: translateY(-3px);
+}
+
+.opcion-card:disabled {
+  opacity: 0.45;
+}
+
+.opcion-card.seleccionado {
+  border-color: var(--color-text-2);
+  box-shadow: 0 0 0 3px var(--color-primary);
+}
+
+.opcion-icono {
+  width: 100%;
+  max-width: 160px;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: var(--color-secondary);
+}
+
+.opcion-icono img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.opcion-nombre {
+  font-family: var(--nunito);
+  font-weight: var(--weight-nunito);
+  color: var(--color-text-1);
+  font-size: 1.05rem;
+}
+
+.check {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  color: var(--color-text-2);
+  font-size: 1.4rem;
+}
+
+.btn-continuar {
+  background-color: var(--color-text-2);
+  color: var(--color-white);
+  border-radius: 50px;
+  padding: 0.7rem 1.8rem;
+  font-family: var(--nunito);
+  font-weight: var(--weight-nunito);
+}
+
+.btn-continuar:disabled {
+  opacity: 0.5;
+}
+
+.btn-volver {
+  color: var(--color-text-1);
+  font-family: var(--nunito);
+  font-weight: var(--weight-nunito);
+}
+
+@media (max-width: 576px) {
+  .titulo-paso {
+    font-size: 2rem;
+  }
+}

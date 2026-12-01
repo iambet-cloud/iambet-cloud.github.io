@@ -1,0 +1,22 @@
+<nav
+  class="wizard-steps d-flex justify-content-center align-items-center flex-wrap gap-2 mb-4"
+  aria-label="Pasos de personalización">
+  @for (item of pasos; track item.numero) {
+    <div
+      class="wizard-step d-flex align-items-center gap-2"
+      [class.activo]="paso() === item.numero"
+      [class.completado]="paso() > item.numero">
+      <span class="wizard-numero">
+        @if (paso() > item.numero) {
+          <i class="fa-solid fa-check"></i>
+        } @else {
+          {{ item.numero }}
+        }
+      </span>
+      <span class="wizard-etiqueta">{{ item.etiqueta }}</span>
+    </div>
+    @if (!$last) {
+      <span class="wizard-separador" aria-hidden="true"></span>
+    }
+  }
+</nav>

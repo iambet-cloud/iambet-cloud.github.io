@@ -15,9 +15,6 @@
           <a class="nav-link" routerLink="/customize" routerLinkActive="active">Personaliza tu lonchera</a>
       </li>
     }
-      <li class="nav-item">
-          <a class="nav-link" routerLink="/contact" routerLinkActive="active">Contacto</a>
-      </li>
     </nav>
     <div class="acciones">
       <button class="btn">
@@ -30,23 +27,82 @@
         @if (mostrarTarjeta) {
           <div class="user-card">
             <h5>Mi perfil</h5>
-          <p>Bienvenido a tu cuenta.</p>
-          <hr>
-          @if (authService.sesion(); as usuario) {
-            <button class="dropdown-item" (click)="cerrarSesion()">
-              Cerrar sesion
-            </button>
-          } @else {
-            <button class="dropdown-item" (click)="login()">
-              Iniciar Sesion
-            </button>
-          }
+            @if (authService.sesion(); as usuario) {
+              <p>Bienvenido {{ usuario.nombre }}</p>
+              <hr>
+              <button class="dropdown-item" (click)="cerrarSesion()">
+                Cerrar sesion
+              </button>
+            } @else {
+              <p>Bienvenido a tu cuenta.</p>
+              <hr>
+              <button class="dropdown-item" (click)="login()">
+                Iniciar Sesion
+              </button>
+            }
           </div>
         }
       </div>
-      <a class="btn" id="cart-btn" routerLink="/cart" routerLinkActive="active">
-        <i class="fa-solid fa-cart-shopping"></i>
-      </a>  
+      <div class="cart-menu">
+        <button class="btn" id="cart-btn" type="button" (click)="toggleCarrito()">
+          <i class="fa-solid fa-cart-shopping"></i>
+          @if (hayLoncheras()) {
+            <span class="cart-badge" aria-label="Lonchera en el carrito">!</span>
+          }
+        </button>
+        @if (mostrarCarrito) {
+          <div class="cart-card">
+            @if (hayLoncheras()) {
+              <h5>Tu pedido ({{ builder.totalLoncheras() }})</h5>
+
+              @for (item of builder.itemsVisibles(); track item.id) {
+                <div class="cart-item">
+                  <div class="cart-principal d-flex align-items-center gap-3">
+                    <span class="cart-imagen">
+                      <img [src]="item.diseno.imagen" [alt]="item.diseno.nombre" />
+                    </span>
+                    <div class="flex-grow-1">
+                      <p class="cart-tipo mb-0">{{ item.tamano.nombre }}</p>
+                      <span class="cart-personaje">
+                        {{ item.diseno.nombre }} ·
+                        {{ item.genero === 'nino' ? 'Niño' : 'Niña' }}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      class="cart-quitar"
+                      title="Quitar lonchera"
+                      (click)="quitar(item.id)">
+                      <i class="fa-solid fa-xmark"></i>
+                    </button>
+                  </div>
+
+                  <ul class="list-unstyled mb-0 mt-2">
+                    @for (alimento of item.alimentos; track alimento.id) {
+                      <li class="cart-alimento">
+                        <img
+                          class="cart-mini"
+                          [src]="alimento.imagen"
+                          [alt]="alimento.nombre" />
+                        {{ alimento.nombre }}
+                      </li>
+                    }
+                  </ul>
+                </div>
+              }
+
+              <button type="button" class="cart-ver w-100 mt-3" (click)="irAlPedido()">
+                {{ builder.pedido() ? 'Ver pedido' : 'Continuar pedido' }}
+              </button>
+            } @else {
+              <p class="cart-vacio mb-2">Aún no armaste tu lonchera.</p>
+              <button type="button" class="cart-ver w-100" (click)="irAlPedido()">
+                Armar lonchera
+              </button>
+            }
+          </div>
+        }
+      </div>
     </div>
 </div>
 <hr>

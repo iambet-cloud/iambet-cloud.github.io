@@ -124,3 +124,146 @@ hr {
 
     z-index: 2000;
 }
+/* Carrito: badge y panel desplegable */
+.cart-menu {
+    position: relative;
+}
+
+.cart-menu .btn {
+    position: relative;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 50%;
+    background-color: var(--color-text-2);
+    color: var(--color-white);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+}
+
+.cart-card {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 290px;
+    padding: 18px;
+    background-color: var(--color-white);
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.82)),
+        url('../../../assets/img/fondo/fondo-end.jpeg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+    max-height: 70vh;
+    overflow-y: auto;
+    z-index: 2000;
+}
+
+.cart-item + .cart-item {
+    border-top: 1px dashed rgba(0, 0, 0, 0.15);
+    margin-top: 12px;
+    padding-top: 12px;
+}
+
+.cart-quitar {
+    flex: 0 0 auto;
+    border: none;
+    background: transparent;
+    color: var(--color-text-2);
+    font-size: 1rem;
+    line-height: 1;
+    padding: 0.2rem;
+}
+
+.cart-quitar:hover {
+    color: var(--color-hover-complement);
+}
+
+.cart-card h5 {
+    font-weight: 700;
+    color: var(--color-text-1);
+    margin-bottom: 12px;
+}
+
+.cart-card hr {
+    height: 1px;
+    background-color: rgba(0, 0, 0, 0.12);
+    opacity: 1;
+    margin: 12px 0;
+}
+
+.cart-imagen {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: var(--color-complement);
+    flex: 0 0 auto;
+}
+
+.cart-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cart-tipo {
+    font-family: var(--nunito);
+    font-weight: var(--weight-nunito);
+    font-size: 1.2rem;
+    color: var(--color-text-1);
+}
+
+.cart-personaje {
+    font-family: var(--baloo);
+    font-weight: var(--weight-baloo);
+    color: var(--color-text-3);
+    font-size: 0.95rem;
+}
+
+.cart-label {
+    font-family: var(--nunito);
+    font-weight: var(--weight-nunito);
+    color: var(--color-text-1);
+    font-size: 0.9rem;
+}
+
+.cart-alimento {
+    font-family: var(--baloo);
+    color: var(--color-text-1);
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+}
+
+.cart-mini {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    object-fit: cover;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
+.cart-vacio {
+    font-family: var(--baloo);
+    color: var(--color-text-1);
+}
+
+.cart-ver {
+    border: none;
+    border-radius: 50px;
+    padding: 0.5rem 1rem;
+    background-color: var(--color-text-2);
+    color: var(--color-white);
+    font-family: var(--nunito);
+    font-weight: var(--weight-nunito);
+}

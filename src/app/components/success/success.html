@@ -1,0 +1,109 @@
+@if (builder.pedido(); as pedido) {
+  <section class="paso-confirmacion fondo-final py-4">
+    <div class="container">
+      <app-stepper [paso]="5"></app-stepper>
+
+      <div class="text-center mb-4">
+        <i class="fa-solid fa-circle-check icono-felicitacion"></i>
+        <h1 class="titulo-paso">¡Gracias por confiar en Yummy Heroes!</h1>
+        <p class="subtitulo-paso">
+          Tu compra fue registrada con éxito. ¡Ya estamos preparando tus loncheras!
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Resumen de la lonchera -->
+        <div class="col-lg-6">
+          <div class="resumen-card h-100">
+            <h2 class="seccion-titulo mb-3">
+              Tu pedido
+              <span class="resumen-contador">{{ pedido.items.length }}</span>
+            </h2>
+
+            @for (item of pedido.items; track item.id) {
+              <div class="item-resumen">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="resumen-icono">
+                    <img [src]="item.diseno.imagen" [alt]="item.diseno.nombre" />
+                  </span>
+                  <div>
+                    <p class="mb-0 resumen-nombre">{{ item.diseno.nombre }}</p>
+                    <span class="resumen-detalle">
+                      {{ item.genero === 'nino' ? 'Niño' : 'Niña' }} · Tamaño
+                      {{ item.tamano.nombre }}
+                    </span>
+                  </div>
+                </div>
+
+                <p class="resumen-label mb-2 mt-3">Alimentos</p>
+                <ul class="list-unstyled mb-0 detalles">
+                  @for (alimento of item.alimentos; track alimento.id) {
+                    <li class="d-flex align-items-center gap-2 mb-1">
+                      <img
+                        class="detalle-mini"
+                        [src]="alimento.imagen"
+                        [alt]="alimento.nombre" />
+                      <span>{{ alimento.nombre }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Número de pedido y envío -->
+        <div class="col-lg-6">
+          <div class="resumen-card h-100">
+            <h2 class="seccion-titulo mb-3">Detalles del pedido</h2>
+
+            <p class="pedido-numero mb-1">
+              <i class="fa-solid fa-receipt"></i> Pedido {{ pedido.numero }}
+            </p>
+            <span class="resumen-detalle">
+              Fecha: {{ fechaFormateada(pedido.fecha) }}
+            </span>
+
+            <hr>
+
+            <p class="resumen-label mb-2">Envío</p>
+            <ul class="list-unstyled mb-0 detalles">
+              <li class="d-flex align-items-center gap-2 mb-1">
+                <i class="fa-solid fa-user"></i>
+                <span>{{ pedido.envio.nombre }}</span>
+              </li>
+              <li class="d-flex align-items-center gap-2 mb-1">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>{{ pedido.envio.direccion }}, {{ pedido.envio.ciudad }}</span>
+              </li>
+              @if (pedido.envio.referencia) {
+                <li class="d-flex align-items-center gap-2 mb-1">
+                  <i class="fa-solid fa-house"></i>
+                  <span>{{ pedido.envio.referencia }}</span>
+                </li>
+              }
+              <li class="d-flex align-items-center gap-2 mb-1">
+                <i class="fa-solid fa-phone"></i>
+                <span>{{ pedido.envio.telefono }}</span>
+              </li>
+              <li class="d-flex align-items-center gap-2 mb-1">
+                <i class="fa-solid {{ pedido.metodoPago.icono }}"></i>
+                <span>{{ pedido.metodoPago.nombre }}</span>
+              </li>
+              <li class="d-flex align-items-center gap-2 mb-1">
+                <i class="fa-solid fa-truck-fast"></i>
+                <span>Entrega estimada: 24 a 48 horas</span>
+              </li>
+            </ul>
+
+            <hr>
+
+            <button type="button" class="btn btn-continuar w-100" (click)="nuevoPedido()">
+              <i class="fa-solid fa-house"></i> Volver al inicio
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+}

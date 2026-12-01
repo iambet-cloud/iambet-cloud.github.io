@@ -1,9 +1,18 @@
 import { Component, inject } from '@angular/core';
-import { AuthService } from '../../services/auth-service';
 import { Router } from '@angular/router';
+import { Genero } from '../../models/lunchbox';
+import { AuthService } from '../../services/auth-service';
+import { LunchBoxBuilderService } from '../../services/lunch-box-builder';
+import { Stepper } from '../stepper/stepper';
+
+interface OpcionGenero {
+  genero: Genero;
+  etiqueta: string;
+  imagen: string;
+}
 
 @Component({
-  imports: [],
+  imports: [Stepper],
   selector: 'app-lunch-boxes',
   styleUrl: './lunch-boxes.css',
   templateUrl: './lunch-boxes.html',
@@ -11,15 +20,23 @@ import { Router } from '@angular/router';
 export class LunchBoxes {
   private authService = inject(AuthService);
   private router = inject(Router);
+  private builder = inject(LunchBoxBuilderService);
 
-  comprar() {
+  readonly opciones: OpcionGenero[] = [
+    { genero: 'nino', etiqueta: 'Niño', imagen: 'assets/img/choice/choice-boy.jpeg' },
+    { genero: 'nina', etiqueta: 'Niña', imagen: 'assets/img/choice/choice-girl.jpeg' },
+  ];
+
+  elegir(genero: Genero) {
+    this.builder.seleccionarGenero(genero);
 
     if (!this.authService.estaAutenticado()) {
-      alert('Debes iniciar sesión para realizar una compra');
-      this.router.navigate(['/login']);
+      this.router.navigate(['/login'], {
+        queryParams: { returnUrl: '/customize' },
+      });
       return;
     }
-    // Si está autenticado, ejecutamos la acción
-    alert('¡Compra habilitada!');
+
+    this.router.navigate(['/customize']);
   }
 }

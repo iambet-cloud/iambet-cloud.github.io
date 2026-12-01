@@ -1,0 +1,61 @@
+.wizard-step {
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+.wizard-step.activo,
+.wizard-step.completado {
+  opacity: 1;
+}
+
+.wizard-numero {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-white);
+  border: 2px solid var(--color-text-3);
+  color: var(--color-text-1);
+  font-family: var(--nunito);
+  font-weight: var(--weight-nunito);
+  font-size: 0.95rem;
+}
+
+.wizard-step.activo .wizard-numero {
+  background-color: var(--color-text-2);
+  border-color: var(--color-text-2);
+  color: var(--color-white);
+}
+
+.wizard-step.completado .wizard-numero {
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--color-text-1);
+}
+
+.wizard-etiqueta {
+  font-family: var(--baloo);
+  font-weight: var(--weight-baloo);
+  color: var(--color-text-1);
+  font-size: 0.95rem;
+}
+
+.wizard-separador {
+  width: 28px;
+  height: 3px;
+  border-radius: 3px;
+  background-color: var(--color-text-3);
+  opacity: 0.4;
+}
+
+@media (max-width: 576px) {
+  .wizard-etiqueta {
+    display: none;
+  }
+
+  .wizard-separador {
+    width: 14px;
+  }
+}

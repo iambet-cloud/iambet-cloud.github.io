@@ -1,0 +1,167 @@
+<section
+  class="paso-pedido py-4"
+  [class.fondo-nino]="esNino()"
+  [class.fondo-nina]="!esNino()">
+  <div class="container">
+    <app-stepper [paso]="4"></app-stepper>
+
+    <div class="text-center mb-4">
+      <h1 class="titulo-paso">Confirma tu pedido</h1>
+      <p class="subtitulo-paso">
+        Revisa tus loncheras y completa los datos de envío y pago
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Resumen -->
+      <div class="col-lg-5">
+        <div class="resumen-card">
+          <h2 class="seccion-titulo mb-3">
+            Tu pedido
+            <span class="resumen-contador">{{ builder.totalLoncheras() }}</span>
+          </h2>
+
+          @for (item of builder.itemsVisibles(); track item.id) {
+            <div class="item-resumen">
+              <div class="d-flex align-items-center gap-3">
+                <span class="resumen-icono">
+                  <img [src]="item.diseno.imagen" [alt]="item.diseno.nombre" />
+                </span>
+                <div class="flex-grow-1">
+                  <p class="mb-0 resumen-nombre">{{ item.diseno.nombre }}</p>
+                  <span class="resumen-detalle">
+                    {{ item.genero === 'nino' ? 'Niño' : 'Niña' }} · Tamaño
+                    {{ item.tamano.nombre }}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  class="btn-quitar"
+                  title="Quitar lonchera"
+                  (click)="quitar(item.id)">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+
+              <p class="resumen-label mb-2 mt-3">Alimentos</p>
+              <ul class="list-unstyled mb-0 detalles">
+                @for (alimento of item.alimentos; track alimento.id) {
+                  <li class="d-flex align-items-center gap-2 mb-1">
+                    <img
+                      class="detalle-mini"
+                      [src]="alimento.imagen"
+                      [alt]="alimento.nombre" />
+                    <span>{{ alimento.nombre }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+
+          <button type="button" class="btn-agregar w-100 mt-3" (click)="agregarOtra()">
+            <i class="fa-solid fa-plus"></i> Agregar otra lonchera
+          </button>
+        </div>
+      </div>
+
+      <!-- Formulario -->
+      <div class="col-lg-7">
+        <form class="resumen-card" [formGroup]="pedidoForm" (ngSubmit)="confirmar()">
+          <h2 class="seccion-titulo mb-3">Datos de envío</h2>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Nombre completo</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="nombre"
+                [class.is-invalid]="f['nombre'].invalid && f['nombre'].touched"
+                placeholder="Ej. Ana Pérez" />
+              @if (f['nombre'].touched && f['nombre'].invalid) {
+                <div class="invalid-feedback">Ingresa el nombre del destinatario.</div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Teléfono</label>
+              <input
+                type="tel"
+                class="form-control"
+                formControlName="telefono"
+                [class.is-invalid]="f['telefono'].invalid && f['telefono'].touched"
+                placeholder="Ej. 987654321" />
+              @if (f['telefono'].touched && f['telefono'].invalid) {
+                <div class="invalid-feedback">Ingresa un teléfono válido.</div>
+              }
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Dirección</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="direccion"
+                [class.is-invalid]="f['direccion'].invalid && f['direccion'].touched"
+                placeholder="Calle, número, distrito" />
+              @if (f['direccion'].touched && f['direccion'].invalid) {
+                <div class="invalid-feedback">Ingresa la dirección de envío.</div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Ciudad</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="ciudad"
+                [class.is-invalid]="f['ciudad'].invalid && f['ciudad'].touched"
+                placeholder="Ej. Lima" />
+              @if (f['ciudad'].touched && f['ciudad'].invalid) {
+                <div class="invalid-feedback">Ingresa la ciudad.</div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Referencia (opcional)</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="referencia"
+                placeholder="Ej. Frente al parque" />
+            </div>
+          </div>
+
+          <h2 class="seccion-titulo mt-4 mb-3">Método de pago</h2>
+
+          <div class="row g-2">
+            @for (metodo of builder.metodosPago; track metodo.id) {
+              <div class="col-md-4">
+                <label
+                  class="pago-opcion d-flex align-items-center gap-2 h-100"
+                  [class.seleccionado]="pedidoForm.value.metodoPago === metodo.id">
+                  <input
+                    type="radio"
+                    class="form-check-input mt-0"
+                    formControlName="metodoPago"
+                    [value]="metodo.id" />
+                  <i class="fa-solid {{ metodo.icono }}"></i>
+                  <span>{{ metodo.nombre }}</span>
+                </label>
+              </div>
+            }
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mt-4">
+            <button type="button" class="btn btn-volver" (click)="volver()">
+              <i class="fa-solid fa-arrow-left"></i> Volver
+            </button>
+            <button type="submit" class="btn btn-continuar">
+              Confirmar pedido <i class="fa-solid fa-check"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

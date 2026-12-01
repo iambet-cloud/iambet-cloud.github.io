@@ -1,1 +1,65 @@
-<p>customize works!</p>
+<section
+  class="selector-diseno py-4"
+  [class.fondo-nino]="builder.esNino()"
+  [class.fondo-nina]="!builder.esNino()">
+  <div class="container">
+    <app-stepper [paso]="2"></app-stepper>
+
+    <div class="text-center mb-4">
+      <h1 class="titulo-paso">Personaliza tu lonchera</h1>
+      <p class="subtitulo-paso">
+        Diseño para {{ builder.esNino() ? 'niño' : 'niña' }}
+      </p>
+    </div>
+
+    <h2 class="seccion-titulo mb-3">1. Elige el diseño</h2>
+    <div class="row justify-content-center g-3 mb-5">
+      @for (diseno of builder.disenosPorGenero(); track diseno.id) {
+        <div class="col-6 col-md-4">
+          <button
+            type="button"
+            class="opcion-card w-100 h-100 d-flex flex-column align-items-center gap-2"
+            [class.seleccionado]="builder.diseno()?.id === diseno.id"
+            (click)="builder.seleccionarDiseno(diseno)">
+            <span class="opcion-icono">
+              <img [src]="diseno.imagen" [alt]="'Lonchera ' + diseno.nombre" />
+            </span>
+            <span class="opcion-nombre">{{ diseno.nombre }}</span>
+          </button>
+        </div>
+      }
+    </div>
+
+    <h2 class="seccion-titulo mb-3">2. Elige el tamaño</h2>
+    <div class="row justify-content-center g-3 mb-4">
+      @for (tamano of builder.tamanos; track tamano.id) {
+        <div class="col-6 col-md-3">
+          <button
+            type="button"
+            class="opcion-card opcion-card--tamano w-100 h-100 d-flex flex-column align-items-center justify-content-center gap-1"
+            [class.seleccionado]="builder.tamano()?.id === tamano.id"
+            (click)="builder.seleccionarTamano(tamano)">
+            <span class="tamano-titulo d-flex align-items-center gap-2">
+              <i class="fa-solid fa-box-open tamano-icono"></i>
+              <span class="opcion-nombre">{{ tamano.nombre }}</span>
+            </span>
+            <span class="opcion-detalle">{{ tamano.descripcion }}</span>
+          </button>
+        </div>
+      }
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <button type="button" class="btn btn-volver" (click)="volver()">
+        <i class="fa-solid fa-arrow-left"></i> Volver
+      </button>
+      <button
+        type="button"
+        class="btn btn-continuar"
+        [disabled]="!puedeContinuar()"
+        (click)="continuar()">
+        Continuar <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+</section>

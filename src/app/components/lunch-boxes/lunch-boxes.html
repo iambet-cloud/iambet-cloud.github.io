@@ -1,1 +1,29 @@
-<p>lunch-boxes works!</p>
+<section class="selector-genero py-4">
+  <div class="container">
+    <app-stepper [paso]="1"></app-stepper>
+
+    <div class="text-center mb-5">
+      <h1 class="titulo-paso">¿Para quién es la lonchera?</h1>
+      <p class="subtitulo-paso">Elige una opción para comenzar a personalizar</p>
+    </div>
+
+    <div class="row justify-content-center g-4">
+      @for (opcion of opciones; track opcion.genero) {
+        <div class="col-6 col-md-4 col-lg-3">
+          <button
+            type="button"
+            class="genero-btn w-100 d-flex flex-column align-items-center gap-3"
+            (click)="elegir(opcion.genero)">
+            <span
+              class="genero-imagen"
+              [class.azul]="opcion.genero === 'nino'"
+              [class.rosa]="opcion.genero === 'nina'">
+              <img [src]="opcion.imagen" [alt]="'Lonchera para ' + opcion.etiqueta" />
+            </span>
+            <span class="genero-label">{{ opcion.etiqueta }}</span>
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</section>

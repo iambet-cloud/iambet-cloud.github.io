@@ -1,0 +1,79 @@
+<section
+  class="selector-alimentos py-4"
+  [class.fondo-nino]="builder.esNino()"
+  [class.fondo-nina]="!builder.esNino()">
+  <div class="container">
+    <app-stepper [paso]="3"></app-stepper>
+
+    <div class="text-center mb-4">
+      <h1 class="titulo-paso">Elige tus alimentos</h1>
+      <p class="subtitulo-paso">
+        Alimentos para {{ builder.diseno()?.nombre }} · selecciona hasta
+        {{ builder.maxAlimentos }}
+      </p>
+      <span class="badge-contador">
+        {{ builder.alimentos().length }} / {{ builder.maxAlimentos }}
+      </span>
+    </div>
+
+    <div class="row g-4 align-items-stretch mb-4">
+      <!-- Lonchera elegida -->
+      <div class="col-lg-4">
+        <div class="lonchera-card h-100 d-flex flex-column align-items-center text-center">
+          <span class="lonchera-imagen">
+            <img [src]="builder.diseno()?.imagen" [alt]="builder.diseno()?.nombre" />
+          </span>
+          <p class="lonchera-nombre mb-0">{{ builder.diseno()?.nombre }}</p>
+          <span class="lonchera-detalle">
+            {{ builder.esNino() ? 'Niño' : 'Niña' }} · Tamaño
+            {{ builder.tamano()?.nombre }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Alimentos (4 por fila) -->
+      <div class="col-lg-8">
+        <div class="foods-panel h-100">
+          <div class="row g-3">
+            @for (alimento of builder.alimentosDisponibles(); track alimento.id) {
+              <div class="col-6 col-md-3">
+                <button
+                  type="button"
+                  class="opcion-card w-100 h-100 d-flex flex-column align-items-center gap-2"
+                  [class.seleccionado]="builder.estaAlimentoSeleccionado(alimento)"
+                  [disabled]="
+                    !builder.estaAlimentoSeleccionado(alimento) &&
+                    builder.alimentos().length >= builder.maxAlimentos
+                  "
+                  (click)="builder.toggleAlimento(alimento)">
+                  <span class="opcion-icono">
+                    <img [src]="alimento.imagen" [alt]="alimento.nombre" />
+                  </span>
+                  <span class="opcion-nombre">{{ alimento.nombre }}</span>
+                  @if (builder.estaAlimentoSeleccionado(alimento)) {
+                    <span class="check">
+                      <i class="fa-solid fa-circle-check"></i>
+                    </span>
+                  }
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <button type="button" class="btn btn-volver" (click)="volver()">
+        <i class="fa-solid fa-arrow-left"></i> Volver
+      </button>
+      <button
+        type="button"
+        class="btn btn-continuar"
+        [disabled]="builder.alimentos().length < 1"
+        (click)="continuar()">
+        Continuar <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+</section>

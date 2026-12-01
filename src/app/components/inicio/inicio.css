@@ -3,9 +3,9 @@ button {
     font-weight: var(--weight-nunito);
 }
 .hero{
-    min-height: 90vh;
+    min-height: 85vh;
 
-    background-image: url('../../../assets/img/fondo.jpeg');
+    background-image: url('../../../assets/img/fondo/fondo.jpeg');
     background-size: 100%;
     background-position: center;
     background-repeat: no-repeat;
