@@ -16,6 +16,7 @@ export class Navbar {
 
   mostrarTarjeta = false;
   mostrarCarrito = false;
+  mostrarMenu = false;
 
   readonly hayLoncheras = computed(() => this.builder.totalLoncheras() > 0);
 
@@ -28,6 +29,7 @@ export class Navbar {
     this.mostrarTarjeta = !this.mostrarTarjeta;
     if (this.mostrarTarjeta) {
       this.mostrarCarrito = false;
+      this.mostrarMenu = false;
     }
   }
 
@@ -35,7 +37,20 @@ export class Navbar {
     this.mostrarCarrito = !this.mostrarCarrito;
     if (this.mostrarCarrito) {
       this.mostrarTarjeta = false;
+      this.mostrarMenu = false;
     }
+  }
+
+  toggleMenu() {
+    this.mostrarMenu = !this.mostrarMenu;
+    if (this.mostrarMenu) {
+      this.mostrarTarjeta = false;
+      this.mostrarCarrito = false;
+    }
+  }
+
+  cerrarMenu() {
+    this.mostrarMenu = false;
   }
 
   irAlPedido() {

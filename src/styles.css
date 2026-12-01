@@ -16,6 +16,8 @@
   --color-text-1: #754632;
   --color-text-2: #E76B85;
   --color-text-3: #B168A1;
+  --color-outline: #FFCD38;
+
   --color-white: #FFFFFF;
   --color-black: #000000;
 
@@ -25,6 +27,17 @@
   --weight-nunito: 800;
   --baloo: 'Baloo 2', cursive;
   --weight-baloo: 800;
+
+  /* Contorno amarillo fino para titulos sobre imagenes de fondo */
+  --outline-titulo:
+    -0.5px -0.5px 0 var(--color-outline),
+    0 -0.5px 0 var(--color-outline),
+    0.5px -0.5px 0 var(--color-outline),
+    -0.5px 0 0 var(--color-outline),
+    0.5px 0 0 var(--color-outline),
+    -0.5px 0.5px 0 var(--color-outline),
+    0 0.5px 0 var(--color-outline),
+    0.5px 0.5px 0 var(--color-outline);
 }
 
 body {
@@ -33,6 +46,7 @@ body {
   color: var(--color-text-1);
   margin: 0;
   padding: 0;
+  overflow-x: hidden;
 }
 
 h1 {
@@ -51,4 +65,11 @@ p {
     color: var(--color-tertiary);
     font-family: var(--baloo);
     font-weight: var(--weight-baloo);
+}
+
+/* Titulos y subtitulos que se muestran sobre las imagenes de fondo */
+.hero h1,
+.titulo-paso,
+.subtitulo-paso {
+    text-shadow: var(--outline-titulo);
 }

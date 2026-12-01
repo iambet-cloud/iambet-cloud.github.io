@@ -78,3 +78,51 @@ button {
     gap:1rem;
     margin-top:2rem;
 }
+
+/* ===== Responsive: tablet y móvil ===== */
+@media (max-width: 991.98px) {
+    .hero {
+        /* La imagen rellena toda la hoja (cover) y el hero ocupa la pantalla. */
+        background-size: cover;
+        background-position: center;
+        justify-content: center;
+        padding-left: 0;
+        padding: 2.5rem 1.5rem;
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero {
+        padding: 2rem 1rem;
+    }
+
+    .hero-contenido {
+        max-width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+        line-height: 1;
+    }
+
+    .hero p {
+        font-size: 1.15rem;
+        max-width: 100%;
+        margin: 1.25rem auto;
+        padding: 8px 14px;
+    }
+
+    .hero .btn {
+        font-size: 1.2rem;
+    }
+
+    .hero .btn2 {
+        font-size: 1.05rem;
+    }
+}

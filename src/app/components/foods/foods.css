@@ -173,8 +173,23 @@
   font-weight: var(--weight-nunito);
 }
 
+@media (max-width: 991.98px) {
+  .fondo-nino,
+  .fondo-nina {
+    background-attachment: scroll;
+  }
+}
+
 @media (max-width: 576px) {
   .titulo-paso {
     font-size: 2rem;
+  }
+
+  .lonchera-imagen {
+    max-width: 200px;
+  }
+
+  .lonchera-nombre {
+    font-size: 1.5rem;
   }
 }

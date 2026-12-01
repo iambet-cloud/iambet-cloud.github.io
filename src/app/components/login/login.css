@@ -114,4 +114,24 @@
     max-width: 420px;
     padding: 28px 22px;
   }
+
+  .form-content h2 {
+    font-size: 2.2rem;
+  }
+
+  .btn-register {
+    margin-left: 0;
+    width: 100%;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .form-panel {
+    padding: 22px 16px;
+  }
+
+  .form-content h2 {
+    font-size: 1.9rem;
+  }
 }

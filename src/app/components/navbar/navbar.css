@@ -64,18 +64,6 @@ hr {
     height: 5px;
 }
 
-.user-card {
-  position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  width: 250px;
-  padding: 20px;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
-  z-index: 1050;
-}
-
 .user-card h5 {
   font-weight: 700;
   color: #202b3c;
@@ -98,11 +86,6 @@ hr {
 .user-card .dropdown-item:hover {
   background: #f1f4f9;
 }
-.header {
-    position: relative;
-    z-index: 1000;
-}
-
 /* Contenedor exclusivo del botón de usuario */
 .user-menu {
     position: relative;
@@ -126,10 +109,6 @@ hr {
 }
 /* Carrito: badge y panel desplegable */
 .cart-menu {
-    position: relative;
-}
-
-.cart-menu .btn {
     position: relative;
 }
 
@@ -266,4 +245,71 @@ hr {
     color: var(--color-white);
     font-family: var(--nunito);
     font-weight: var(--weight-nunito);
+}
+
+/* ===== Responsive: tablet y móvil ===== */
+@media (max-width: 991.98px) {
+    .header {
+        position: relative;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.85rem 1.1rem;
+        margin-bottom: 0;
+    }
+
+    .header h1 {
+        font-size: 28px;
+        margin-bottom: 0;
+    }
+
+    .header .acciones {
+        margin-top: 0;
+    }
+
+    /* El menú se oculta y se despliega desde el botón hamburguesa */
+    .header nav {
+        display: none;
+    }
+
+    .header nav.abierto {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0.75rem;
+        right: 0.75rem;
+        padding: 0.55rem;
+        background-color: var(--color-white);
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+        z-index: 3000;
+    }
+
+    a {
+        margin-top: 0;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 576px) {
+    .header {
+        padding: 0.7rem 0.85rem;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    a {
+        font-size: 16px;
+    }
+
+    .acciones {
+        gap: 0.5rem;
+    }
+
+    .acciones i {
+        font-size: 1.3rem;
+    }
 }

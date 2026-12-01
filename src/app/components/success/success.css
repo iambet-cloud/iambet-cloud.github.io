@@ -123,6 +123,12 @@
   font-weight: var(--weight-nunito);
 }
 
+@media (max-width: 991.98px) {
+  .fondo-final {
+    background-attachment: scroll;
+  }
+}
+
 @media (max-width: 576px) {
   .titulo-paso {
     font-size: 1.8rem;
@@ -130,5 +136,9 @@
 
   .icono-felicitacion {
     font-size: 3rem;
+  }
+
+  .resumen-card {
+    padding: 1.1rem;
   }
 }

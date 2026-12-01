@@ -194,8 +194,28 @@
   background-color: var(--color-complement);
 }
 
+@media (max-width: 991.98px) {
+  .fondo-nino,
+  .fondo-nina {
+    background-attachment: scroll;
+  }
+}
+
 @media (max-width: 576px) {
   .titulo-paso {
     font-size: 1.9rem;
+  }
+
+  .resumen-card {
+    padding: 1.1rem;
+  }
+
+  .resumen-icono {
+    width: 80px;
+    height: 80px;
+  }
+
+  .resumen-nombre {
+    font-size: 1.25rem;
   }
 }
